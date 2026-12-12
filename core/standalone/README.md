@@ -259,6 +259,9 @@ API Gateway mode can be enabled via `--api-gw` flag. In this mode upon launch a 
 would be launched on port `3234` (can be changed with `--api-gw-port`). In this mode you can make use of the
 [API Gateway][4] support.
 
+Note that `npm`, the Node.js package manager, is required on the `PATH` when building the standalone server with API
+Gateway support, because the API Gateway route management actions are packaged with `npm install`.
+
 #### Using Kafka
 
 Standalone OpenWhisk supports launching an [embedded kafka][5]. This mode is mostly useful for developers working on OpenWhisk
