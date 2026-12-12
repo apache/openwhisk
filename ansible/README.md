@@ -148,6 +148,10 @@ ansible-playbook -i environments/$ENVIRONMENT prereq.yml
 
 **Hint:** During playbook execution the `TASK [prereq : check for pip]` can show as failed. This is normal if no pip is installed. The playbook will then move on and install pip on the target machines.
 
+##### API Gateway prerequisites
+
+The API Gateway playbooks (`apigateway.yml` and `routemgmt.yml`) require `npm`, the Node.js package manager, on the machine running the playbook. `routemgmt.yml` uses it to install the dependencies of the API Gateway route management actions before deploying them. `npm` is distributed with Node.js, which can be installed from https://nodejs.org.
+
 ### [Optional] Enable the new scheduler
 
 You can enable the new scheduler of OpenWhisk.
@@ -235,7 +239,7 @@ ansible-playbook -i environments/$ENVIRONMENT openwhisk.yml
 # installs a catalog of public packages and actions
 ansible-playbook -i environments/$ENVIRONMENT postdeploy.yml
 
-# to use the API gateway
+# to use the API gateway (routemgmt.yml requires npm from Node.js)
 ansible-playbook -i environments/$ENVIRONMENT apigateway.yml
 ansible-playbook -i environments/$ENVIRONMENT routemgmt.yml
 ```
@@ -243,7 +247,7 @@ ansible-playbook -i environments/$ENVIRONMENT routemgmt.yml
 - You need to run `initdb.yml` **every time** you do a fresh deploy CouchDB to initialize the subjects database.
 - The `wipe.yml` playbook should be run on a fresh deployment only, otherwise actions and activations will be lost.
 - Run `postdeploy.yml` after deployment to install a catalog of useful packages.
-- To use the API Gateway, you'll need to run `apigateway.yml` and `routemgmt.yml`.
+- To use the API Gateway, you'll need to run `apigateway.yml` and `routemgmt.yml`. The `routemgmt.yml` playbook requires `npm` to be installed.
 - Use `ansible-playbook -i environments/$ENVIRONMENT openwhisk.yml` to avoid wiping the data store. This is useful to start OpenWhisk after restarting your Operating System.
 
 #### Limitation
@@ -268,7 +272,7 @@ ansible-playbook -i environments/$ENVIRONMENT openwhisk.yml
 # installs a catalog of public packages and actions
 ansible-playbook -i environments/$ENVIRONMENT postdeploy.yml
 
-# to use the API gateway
+# to use the API gateway (routemgmt.yml requires npm from Node.js)
 ansible-playbook -i environments/$ENVIRONMENT apigateway.yml
 ansible-playbook -i environments/$ENVIRONMENT routemgmt.yml
 ```
@@ -277,7 +281,7 @@ ansible-playbook -i environments/$ENVIRONMENT routemgmt.yml
 - The `initdb.yml` playbook will only initialize your database if it is not initialized already, else it will skip initialization steps.
 - The `wipe.yml` playbook should be run on a fresh deployment only, otherwise actions and activations will be lost.
 - Run `postdeploy.yml` after deployment to install a catalog of useful packages.
-- To use the API Gateway, you'll need to run `apigateway.yml` and `routemgmt.yml`.
+- To use the API Gateway, you'll need to run `apigateway.yml` and `routemgmt.yml`. The `routemgmt.yml` playbook requires `npm` to be installed.
 - Use `ansible-playbook -i environments/$ENVIRONMENT openwhisk.yml` to avoid wiping the data store. This is useful to start OpenWhisk after restarting your Operating System.
 
 ### Deploying Using MongoDB
@@ -304,7 +308,7 @@ ansible-playbook -i environments/<environment> openwhisk.yml -e mongodb_connect_
 # installs a catalog of public packages and actions
 ansible-playbook -i environments/<environment> postdeploy.yml
 
-# to use the API gateway
+# to use the API gateway (routemgmt.yml requires npm from Node.js)
 ansible-playbook -i environments/<environment> apigateway.yml
 ansible-playbook -i environments/<environment> routemgmt.yml
 ```
@@ -352,7 +356,7 @@ ansible-playbook -i environments/$ENVIRONMENT openwhisk.yml -e db_activation_bac
 # installs a catalog of public packages and actions
 ansible-playbook -i environments/$ENVIRONMENT postdeploy.yml
 
-# to use the API gateway
+# to use the API gateway (routemgmt.yml requires npm from Node.js)
 ansible-playbook -i environments/$ENVIRONMENT apigateway.yml
 ansible-playbook -i environments/$ENVIRONMENT routemgmt.yml
 ```
