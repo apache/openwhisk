@@ -2040,6 +2040,7 @@
         },
         "binary": {
           "type": "boolean",
+          "readOnly": true,
           "description": "Whether the action has a binary attachment or not. This attribute is ignored when creating or updating an action."
         },
         "components": {
